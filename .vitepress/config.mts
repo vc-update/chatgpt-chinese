@@ -146,7 +146,11 @@ export default defineConfig({
           text: 'ChatGPT介绍',
           collapsed: false,
           items: [
-            { text: '"ChatGPT官网入口与国内使用指南（2026年05月最新）：官方网址、注册登录、中文版方案与安全辨别"', link: '/chatgpt/chatgpt-guanwang-guide-2026-05' },
+            { text: '"ChatGPT官网入口与国内使用教程：注册、登录、中文版镜像与GPT-5.4实测指南（2026年05月最新）"', link: '/chatgpt/chatgpt-guanwang-guonei-shiyong-jiaocheng-2026-05' },
+            { text: 'ChatGPT官网网址登录入口：网页版与中文版国内使用指南', link: '/chatgpt/chatgpt-official-entry-login-2026-05' },
+            { text: 'ChatGPT官方网址入口（官网网址登录入口）- ChatGPT中文版', link: '/chatgpt/chatgpt-chinese-official.html' },
+            { text: 'ChatGPT官网中文版国内使用指南（支持GPT-5 & GPT-4o）【2026年5月持续更新】', link: '/chatgpt/chatgpt-official-website.html' },
+            { text: 'ChatGPT网页版在线使用教程（2026年5月）｜无需下载，打开浏览器直接用', link: '/chatgpt/chatgpt-wangyeban-zaixian-shiyong-jiaocheng-april-2026' },
             { text: 'ChatGPT官网完全指南：国内访问、注册、中文版使用教程（2026年05月最新）', link: '/chatgpt/chatgpt-guanwang-guonei-zhuce-shiyong-jiaocheng-2026-05' },
             { text: 'ChatGPT官网完全指南：2026年05月最新访问教程（无需翻墙+国内镜像推荐）', link: '/chatgpt/chatgpt-guanwang-wanzheng-zhinan-2026-05-503' },
             { text: 'ChatGPT官网完全指南：2026年05月国内访问教程（支持GPT-5.4，无需翻墙）', link: '/chatgpt/chatgpt-guanwang-wanzheng-zhinan-2026-05' },
