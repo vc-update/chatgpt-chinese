@@ -146,6 +146,7 @@ export default defineConfig({
           text: 'ChatGPT介绍',
           collapsed: false,
           items: [
+            { text: 'ChatGPT网页版怎么用？2026年5月国内免翻墙访问完整指南（支持GPT-5.4）', link: '/chatgpt/chatgpt-webpage-guonei-shiyong-zhinan-2026-05' },
             { text: 'ChatGPT网页版怎么用？2026年5月国内免翻墙访问完整指南（支持GPT-5.4）', link: '/chatgpt/chatgpt-wangyeban-guonei-shiyong-zhinan-2026-may' },
             { text: 'ChatGPT网页版完整使用指南：国内免翻墙访问入口与教程（2026年5月最新）', link: '/chatgpt/auto-article-1778218342427' },
             { text: 'ChatGPT网页版怎么用？2026年5月国内免翻墙访问完整指南（支持GPT-5.4）', link: '/chatgpt/chatgpt-webpage-guide-2026-may' },
