@@ -146,6 +146,7 @@ export default defineConfig({
           text: 'ChatGPT介绍',
           collapsed: false,
           items: [
+            { text: 'ChatGPT官网入口完整指南：2026年5月国内访问ChatGPT官方网址登录入口最新教程', link: '/chatgpt/chatgpt-guanwang-rukou-2026-05' },
             { text: 'ChatGPT官网入口完全指南2026年5月最新｜国内访问地址、注册登录与中文版使用教程', link: '/chatgpt/auto-article-1778422356665' },
             { text: 'ChatGPT官网入口在哪？2026年5月最新国内访问完整指南（含GPT-5.4教程）', link: '/chatgpt/chatgpt-guanwang-rukou-2026-may' },
             { text: 'ChatGPT网页版2026年5月最新使用指南：国内免翻墙访问入口、注册教程与全功能详解', link: '/chatgpt/chatgpt-webpage-guide-2026-may-509' },
