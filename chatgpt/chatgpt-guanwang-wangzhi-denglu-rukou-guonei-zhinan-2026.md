@@ -225,4 +225,4 @@ A6：当然可以。通过国内镜像站就能直接用 GPT-5.4，不需要订�
 
 > 📌 本文由 [ChatGPT官网中文版](https://www.chatgpt-chinese.chat) 团队持续更新，确保内容时效性。如果对你有帮助，欢迎转发！
 
-**更多教程**：[ChatGPT中文版使用指南](/chatgpt/chatgpt-china-guide-2026) · [GPT-5.4国内使用教程](/chatgpt/gpt5.4-china-guide-2026) · [AI大模型对比评测](/chatgpt/chatgpt-openai-zuixin-dongtai-gpt6-gpt-image2-2026)
+**更多教程**：[ChatGPT中文版使用指南](/chatgpt/chatgpt-china-guide-2026.html) · [GPT-5.4国内使用教程](/blog/chatgpt-cn/gpt-5-4-china-guide-2026.html) · [AI大模型对比评测](/chatgpt/chatgpt-openai-zuixin-dongtai-gpt6-gpt-image2-2026.html)

@@ -1,23 +1,20 @@
 import { defineConfig } from 'vitepress'
 
+function editorialDate(value: unknown) {
+  if (!(value instanceof Date) && typeof value !== 'string') return undefined
+  const date = value instanceof Date ? value : new Date(value)
+  return Number.isFinite(date.getTime()) ? date.toISOString() : undefined
+}
+
 export default defineConfig({
   // 1. 网站元数据
-  title: "ChatGPT官网中文版 | ChatGPT网页版入口 | 国内免翻墙使用ChatGPT",
-  description: "ChatGPT官网中文版免翻墙入口，支持ChatGPT网页版直接使用。提供GPT-5.4、Claude 4.6、Gemini 3.1 Pro等全球最新AI模型，国内邮箱注册即用。ChatGPT中文版2026年推荐平台，支持AI对话、写作、编程、绘画、翻译。",
+  title: "ChatGPT中文指南 | AI工具教程与ChatGPT使用博客",
+  description: "ChatGPT中文指南是独立的AI工具教程与信息整理站，提供ChatGPT官网入口辨别、网页版与APP使用方法、提示词技巧、模型对比、开发者资料和第三方平台避坑提醒。本站非OpenAI官方网站。",
   lang: 'zh-CN',
   
-  // 2. 关键 SEO 配置 (你漏掉的部分)
-  // 自动生成 sitemap，Bing 爬虫全靠它来抓取你的页面
+  // VitePress reads per-page lastUpdated, then Git history when available.
   sitemap: {
-    hostname: 'https://www.chatgpt-chinese.chat',
-    transformItems: (items) => {
-      return items.map(item => ({
-        ...item,
-        changefreq: 'weekly',
-        priority: 0.7,
-        lastmod: new Date().toISOString()
-      }))
-    }
+    hostname: 'https://www.chatgpt-chinese.chat'
   },
   // 显示最后更新时间，搜索引擎喜欢新鲜内容
   lastUpdated: true,
@@ -28,76 +25,17 @@ export default defineConfig({
     ['link', { rel: 'apple-touch-icon', href: '/favicon.svg' }],
     ['meta', { name: 'msvalidate.01', content: '283F4ED132291BB65C882E27214A15B8' }],
     // SEO 关键词
-    ['meta', { name: 'keywords', content: 'ChatGPT,ChatGPT官网,ChatGPT网页版,ChatGPT中文版,chatgpt,chatgpt官网,chatgpt网页版,ChatGPT入口,ChatGPT免翻墙,ChatGPT中文,ChatGPT镜像站,ChatGPT国内版,GPT-5.4,OpenAI,AI对话,ChatGPT镜像网站,人工智能,ChatGPT国内' }],
-    ['meta', { name: 'author', content: 'ChatGPT中文版' }],
+    ['meta', { name: 'keywords', content: 'ChatGPT教程,ChatGPT中文指南,ChatGPT官网入口辨别,ChatGPT网页版,ChatGPT APP,ChatGPT提示词,AI工具教程,OpenAI教程,AI写作,AI编程,模型对比,AI安全,镜像站避坑' }],
+    ['meta', { name: 'author', content: 'ChatGPT中文指南' }],
     ['meta', { name: 'robots', content: 'index,follow' }],
-    ['meta', { property: 'og:title', content: 'ChatGPT官网中文版 | ChatGPT网页版入口 | 国内免翻墙使用ChatGPT' }],
-    ['meta', { property: 'og:description', content: 'ChatGPT官网中文版免翻墙入口，支持ChatGPT网页版直接使用。GPT-5.4最新模型，国内邮箱注册即用。2026年最靠谱ChatGPT中文平台推荐。' }],
-    ['meta', { property: 'og:site_name', content: 'ChatGPT官网中文版' }],
+    ['meta', { property: 'og:title', content: 'ChatGPT中文指南 | AI工具教程与ChatGPT使用博客' }],
+    ['meta', { property: 'og:description', content: '独立的ChatGPT中文教程与AI工具博客，整理官网入口辨别、网页版使用、提示词、模型对比、开发者资料和第三方平台避坑提醒。' }],
+    ['meta', { property: 'og:site_name', content: 'ChatGPT中文指南' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:title', content: 'ChatGPT官网中文版 - ChatGPT网页版国内免翻墙入口' }],
-    ['meta', { name: 'twitter:description', content: 'ChatGPT官网中文版入口，免翻墙直接用ChatGPT网页版。支持GPT-5.4、Claude 4.6等最新AI模型。' }],
+    ['meta', { name: 'twitter:title', content: 'ChatGPT中文指南 | AI工具教程与ChatGPT使用博客' }],
+    ['meta', { name: 'twitter:description', content: '独立的ChatGPT中文教程与AI工具博客，提供使用指南、提示词技巧、模型对比和安全避坑提醒。' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:url', content: 'https://www.chatgpt-chinese.chat' }],
     ['meta', { property: 'og:image', content: 'https://www.chatgpt-chinese.chat/og-image.png' }],
-    [
-      'script',
-      { type: 'application/ld+json' },
-      `{
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "ChatGPT官网中文版",
-        "url": "https://www.chatgpt-chinese.chat",
-        "description": "ChatGPT官网中文版免翻墙入口，支持ChatGPT网页版直接使用。提供GPT-5.4、Claude 4.6等最新AI模型，2026年国内用户首选ChatGPT平台",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://www.chatgpt-chinese.chat/?q={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
-      }`
-    ],
-    [
-      'script',
-      { type: 'application/ld+json' },
-      `{
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "ChatGPT官网国内怎么用？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "国内用户可以通过ChatGPT官网中文版免翻墙使用ChatGPT网页版，推荐SnakeGPT（snakegpt.vip）和GPTCat（gptcat.cc），支持GPT-5.4、Claude 4.6等全部最新模型，注册即可使用。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "ChatGPT官网中文版和ChatGPT官网有什么区别？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "ChatGPT官网中文版通过API对接OpenAI官方接口，模型能力与ChatGPT官网完全一致。优势是国内可直接访问ChatGPT网页版、支持支付宝微信付款、中文界面优化，部分还集成了Claude、Gemini等多模型。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "ChatGPT网页版可以免费用吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "多数ChatGPT官网中文版平台提供免费额度，注册即送体验次数。GPT-3.5级别ChatGPT网页版通常免费不限量，GPT-5.4等高级模型需要付费，价格通常比ChatGPT官网Plus订阅更便宜。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "2026年最好用的ChatGPT网页版平台是哪个？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "2026年推荐的ChatGPT网页版平台：SnakeGPT（稳定运营超1年，支持GPT-5.4/Claude 4.6）和GPTCat（全模型覆盖，5星稳定性评分）。两者均支持国内直连ChatGPT官网中文版、多模型切换。"
-            }
-          }
-        ]
-      }`
-    ],
     [
       'script',
       {},
@@ -118,7 +56,7 @@ export default defineConfig({
 
   themeConfig: {
     logo: '/logo.svg',
-    siteTitle: 'ChatGPT官网中文版',
+    siteTitle: 'ChatGPT中文指南',
     
     // 开启最后更新时间的显示文本
     lastUpdated: {
@@ -132,10 +70,12 @@ export default defineConfig({
     // 1. 顶部导航栏
     nav: [
       { text: '首页', link: '/' },
-      { text: 'Blog', link: '/blog/' },
+      { text: '教程博客', link: '/blog/' },
       { text: 'ChatGPT介绍', link: '/chatgpt/' },
       { text: 'ChatGPT使用指南', link: '/guides/' },
-      { text: '免责声明', link: '/disclaimer' },
+      { text: '关于本站', link: '/about.html' },
+      { text: '隐私声明', link: '/privacy.html' },
+      { text: '免责声明', link: '/disclaimer.html' },
     ],
 
     // 2. 侧边栏 (基于你提供的源码提供的真·全量数据)
@@ -370,12 +310,20 @@ export default defineConfig({
           text: 'ChatGPT 手册',
           collapsed: false,
           items: [
+            { text: 'ChatGPT下载官方入口：Windows、Mac、iPhone和Android安装指南', link: '/blog/chatgpt-cn/chatgpt-download-official-web-chinese-guide-2026.html' },
+            { text: 'ChatGPT登录不上怎么办？2026官方排错指南：打不开、验证码与一直转圈', link: '/blog/chatgpt-cn/chatgpt-login-troubleshooting-guide-2026.html' },
+            { text: 'ChatGPT官网入口：国内ChatGPT5.5使用指南（支持gpt-image-2）', link: '/blog/chatgpt-cn/chatgpt-official-entry-gpt55-gpt-image2-china-guide-2026-06.html' },
+            { text: 'ChatGPT 国内用户使用指南（2026 完整版）', link: '/blog/chatgpt-cn/chatgpt-domestic-use-complete-guide-2026-06.html' },
+            { text: 'ChatGPT 中文版：ChatGPT-5.5 正式上线，国内如何使用？（2026终极指南）', link: '/blog/chatgpt-cn/chatgpt-5-5-chinese-guide-2026.html' },
+            { text: 'ChatGPT网页版、桌面端和手机App怎么选？2026官方入口、安全下载与使用场景对比', link: '/blog/chatgpt-cn/chatgpt-web-desktop-mobile-safe-download-guide-2026-06.html' },
+            { text: 'ChatGPT官方入口与第三方平台安全核验清单（2026年6月）｜账号、隐私、付款与数据避坑', link: '/blog/chatgpt-cn/chatgpt-official-third-party-safety-checklist-2026-06.html' },
+            { text: 'ChatGPT官网入口与国内使用指南（2026年6月更新）｜网页版、APP、打不开与镜像避坑', link: '/blog/chatgpt-cn/chatgpt-official-entry-domestic-guide-2026-06.html' },
             { text: 'ChatGPT 提示词技巧大全：2026 年最全 Prompt 使用指南（中文版）', link: '/blog/chatgpt-cn/chatgpt-prompt-guide-2026.html' },
             { text: 'Grok 4.2 国内怎么用？2026最新中文版使用教程（无需翻墙）', link: '/blog/chatgpt-cn/grok-4-1-china-guide-2026.html' },
             { text: 'Claude 4.6 国内怎么用？2026最新中文版使用指南（无需翻墙）', link: '/blog/chatgpt-cn/claude-4-5-china-guide-2026.html' },
             { text: 'ChatGPT上线全新GPT5.2模型！使用指南！', link: '/blog/chatgpt-cn/chatgpt-gpt5-2-official-guide-cn.html' },
-            { text: 'ChatGPT 中文版免费版怎么用（2026最新）｜免费入口、功能限制与使用建议', link: '/blog/chatgpt-cn/chatgpt-free-guide-2026' },
-            { text: 'ChatGPT 国内使用指南（2026最新）｜中国用户如何稳定使用ChatGPT', link: '/blog/chatgpt-cn/how-to-use-chatgpt-in-china-stable-guide-2026' },
+            { text: 'ChatGPT 免费版：功能限制与使用建议', link: '/blog/chatgpt-cn/chatgpt-free-guide-2026.html' },
+            { text: '国内使用 ChatGPT 的常见问题', link: '/blog/chatgpt-cn/how-to-use-chatgpt-in-china-stable-guide-2026.html' },
             { text: 'ChatGPT官网发布 GPT Image 1.5', link: '/blog/chatgpt-cn/chatgpt-official-gpt-image-1-5-release.html' },
             { text: 'GPT-5 级体验？GPT Image 1.5 全攻略', link: '/blog/chatgpt-cn/chatgpt-chinese-gpt-image-1-5-guide.html' },
             { text: 'ChatGPT官网：GPT-5 正式上线（2026终极指南）', link: '/blog/chatgpt-cn/2026-gpt5-how-to-use.html' },
@@ -418,8 +366,8 @@ export default defineConfig({
 
 
     footer: {
-      message: 'Powered by ChatGPT中文版',
-      copyright: 'Copyright © 2025-2026 ChatGPT中文版'
+      message: '独立AI工具教程与信息整理站，非OpenAI官方网站',
+      copyright: 'Copyright © 2025-2026 ChatGPT中文指南'
     },
     
     search: {
@@ -430,15 +378,25 @@ export default defineConfig({
   // 动态注入 per-page canonical + Article Schema + OG tags
   transformPageData(pageData) {
     const SITE_HOST = 'https://www.chatgpt-chinese.chat'
-    const SITE_NAME = 'ChatGPT官网中文版'
+    const SITE_NAME = 'ChatGPT中文指南'
     const fm = pageData.frontmatter || {}
     pageData.frontmatter.head = pageData.frontmatter.head || []
 
     // 动态 canonical URL
-    const cleanPath = pageData.relativePath
-      .replace(/\.md$/, '')
-      .replace(/\/index$/, '')
-    const canonicalUrl = cleanPath ? `${SITE_HOST}/${cleanPath}` : SITE_HOST
+    const isIndexPage = pageData.relativePath === 'index.md' || pageData.relativePath.endsWith('/index.md')
+    const canonicalPath = '/' + pageData.relativePath
+      .replace(/(^|\/)index\.md$/, '$1')
+      .replace(/\.md$/, '.html')
+    const canonicalUrl = `${SITE_HOST}${canonicalPath}`
+    if (canonicalPath === '/') {
+      pageData.frontmatter.head.push(['script', { type: 'application/ld+json' }, JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: SITE_NAME,
+        url: canonicalUrl,
+        inLanguage: 'zh-CN'
+      })])
+    }
     pageData.frontmatter.head.push(
       ['link', { rel: 'canonical', href: canonicalUrl }]
     )
@@ -452,19 +410,14 @@ export default defineConfig({
       ['meta', { property: 'og:url', content: canonicalUrl }]
     )
 
-    // 为非首页注入 Article Schema
-    if (pageData.relativePath !== 'index.md') {
+    if (!isIndexPage && /^(blog|chatgpt|guides)\//.test(pageData.relativePath)) {
       const articleSchema = {
         '@context': 'https://schema.org',
         '@type': 'Article',
         headline: pageTitle,
         description: pageDesc,
-        datePublished: fm.date
-          ? new Date(fm.date).toISOString()
-          : new Date('2026-05-04').toISOString(),
-        dateModified: fm.lastUpdated
-          ? new Date(fm.lastUpdated).toISOString()
-          : new Date().toISOString(),
+        datePublished: editorialDate(fm.date),
+        dateModified: editorialDate(fm.lastUpdated),
         author: {
           '@type': 'Organization',
           name: SITE_NAME,

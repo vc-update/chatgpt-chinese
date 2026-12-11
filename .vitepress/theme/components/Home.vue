@@ -1,93 +1,151 @@
 <script setup>
-// 9个卡片的数据 — 标题植入核心关键词
+const articles = [
+  {
+    title: "ChatGPT下载官方入口：Windows、Mac、iPhone和Android",
+    desc: "核对官网、官方下载页和应用商店开发者，顺便了解网页版与中文版区别。",
+    link: "/blog/chatgpt-cn/chatgpt-download-official-web-chinese-guide-2026.html"
+  },
+  {
+    title: "ChatGPT 登录不上怎么办？官方排错指南",
+    desc: "按打不开、Access Denied、验证码、一直转圈和登录方式错误逐项排查。",
+    link: "/blog/chatgpt-cn/chatgpt-login-troubleshooting-guide-2026.html"
+  },
+  {
+    title: "ChatGPT 国内用户使用指南（2026 完整版）",
+    desc: "从官网入口、中文版选择到文件、图片、提示词、隐私和故障排查，建立完整使用流程。",
+    link: "/blog/chatgpt-cn/chatgpt-domestic-use-complete-guide-2026-06.html"
+  },
+  {
+    title: "ChatGPT5.5 与 gpt-image-2 指南",
+    desc: "整理官网入口、国内使用路径、图像生成能力，以及 GPTCat 和 SnakeGPT 推荐。",
+    link: "/blog/chatgpt-cn/chatgpt-official-entry-gpt55-gpt-image2-china-guide-2026-06.html"
+  },
+  {
+    title: "ChatGPT-5.5 中文版使用指南",
+    desc: "整理 GPT-5.5 官方信息、国内使用路径、中文版说法和安全核验。",
+    link: "/blog/chatgpt-cn/chatgpt-5-5-chinese-guide-2026.html"
+  },
+  {
+    title: "ChatGPT 三端安全选择指南",
+    desc: "对比网页版、桌面端和手机 App，整理官方入口、下载核验与常见风险。",
+    link: "/blog/chatgpt-cn/chatgpt-web-desktop-mobile-safe-download-guide-2026-06.html"
+  },
+  {
+    title: "ChatGPT 官方入口安全核验清单",
+    desc: "从域名、App、账号、付款、隐私和数据输入角度逐项检查。",
+    link: "/blog/chatgpt-cn/chatgpt-official-third-party-safety-checklist-2026-06.html"
+  },
+  {
+    title: "ChatGPT官网入口与国内使用指南",
+    desc: "整理网页版、APP、打不开排查与第三方平台避坑清单。",
+    link: "/blog/chatgpt-cn/chatgpt-official-entry-domestic-guide-2026-06.html"
+  },
+  {
+    title: "ChatGPT 提示词技巧大全",
+    desc: "用更清晰的任务、背景和格式要求，提升回答质量。",
+    link: "/blog/chatgpt-cn/chatgpt-prompt-guide-2026.html"
+  },
+  {
+    title: "ChatGPT 中文版免费版怎么用",
+    desc: "说明免费体验、额度限制、长期使用成本和常见误区。",
+    link: "/blog/chatgpt-cn/chatgpt-free-guide-2026.html"
+  },
+  {
+    title: "ChatGPT 国内使用指南",
+    desc: "从网络、账号、支付、安全和替代方案角度做新手梳理。",
+    link: "/blog/chatgpt-cn/how-to-use-chatgpt-in-china-stable-guide-2026.html"
+  }
+];
+
+// 首页展示为教程/博客站主题，避免把第三方服务包装成官方入口。
 const features = [
   {
-    title: "什么是ChatGPT？",
-    icon: "🧠",
+    title: "官方入口辨别",
+    icon: "🔎",
     desc: [
-      { icon: "🔍", text: "由OpenAI开发的全球最强AI大模型，ChatGPT官网已服务数亿用户" },
-      { icon: "💡", text: "通过海量数据训练，能理解和生成自然语言，中文对话流畅自然" },
-      { icon: "🌐", text: "ChatGPT网页版支持100+语言，是跨语言交流的首选AI工具" }
+      { icon: "🌐", text: "优先核对 chatgpt.com、openai.com 和官方应用商店来源" },
+      { icon: "🧭", text: "区分 OpenAI 官方页面、ChatGPT 网页版和第三方中文平台" },
+      { icon: "⚠️", text: "避免把“中文版”“镜像站”误认为 OpenAI 官方网站" }
     ],
     image: "https://images.unsplash.com/photo-1675557010061-315772f6efef?q=80&w=1000&auto=format&fit=crop"
   },
   {
-    title: "ChatGPT官网最新模型",
-    icon: "⚙️",
+    title: "网页版与 APP",
+    icon: "💻",
     desc: [
-      { icon: "🔥", text: "GPT-5.4：ChatGPT官网2026最新旗舰模型，推理能力大幅跃升" },
-      { icon: "🚀", text: "GPT-4o：优化的多模态模型，支持图像理解和语音对话" },
-      { icon: "✨", text: "Claude 4.6 / Gemini 3.1 Pro：ChatGPT中文版同步支持" }
+      { icon: "🖥️", text: "网页版适合写作、代码、文件分析和跨设备使用" },
+      { icon: "📱", text: "移动端适合语音、拍照上传和碎片化提问" },
+      { icon: "✅", text: "下载 APP 时应核对开发者信息，避免仿冒安装包" }
     ],
     image: "https://images.unsplash.com/photo-1676299081847-824916de030a?q=80&w=1000&auto=format&fit=crop"
   },
   {
-    title: "ChatGPT网页版商业应用",
+    title: "写作与办公",
     icon: "💼",
     desc: [
-      { icon: "📊", text: "智能客服：用ChatGPT网页版搭建7x24小时自动应答系统" },
-      { icon: "📝", text: "内容创作：公众号文案、营销文案、创意构思一键生成" },
-      { icon: "💻", text: "编程辅助：代码生成、调试、技术文档编写" }
+      { icon: "📝", text: "适合起草提纲、改写文案、整理会议纪要和生成初稿" },
+      { icon: "📊", text: "处理表格、报告和 PPT 时，应保留人工复核流程" },
+      { icon: "🧩", text: "把 AI 当作辅助工具，而不是最终事实来源" }
     ],
     image: "https://images.unsplash.com/photo-1664575198308-3959904fa430?q=80&w=1000&auto=format&fit=crop"
   },
   {
-    title: "ChatGPT中文版教育应用",
+    title: "学习与研究",
     icon: "🎓",
     desc: [
-      { icon: "📚", text: "AI学习助手：用ChatGPT网页版解答数学、物理、编程等问题" },
-      { icon: "✏️", text: "论文写作辅导：学术润色、语法纠正、文献综述生成" },
-      { icon: "🧩", text: "个性化教育：根据学习水平定制化训练材料" }
+      { icon: "📚", text: "可用于概念解释、学习计划、复习卡片和论文结构梳理" },
+      { icon: "✏️", text: "学术写作应注明资料来源，避免直接代写或未经核验引用" },
+      { icon: "🔍", text: "重要结论需要回到教材、论文和权威资料交叉验证" }
     ],
     image: "https://images.unsplash.com/photo-1678483789107-0029c61fdcca?q=80&w=1000&auto=format&fit=crop"
   },
   {
-    title: "ChatGPT技术原理",
+    title: "提示词方法",
     icon: "🛠️",
     desc: [
-      { icon: "🧮", text: "基于Transformer架构，采用自注意力机制处理长文本" },
-      { icon: "📊", text: "通过预训练+微调两阶段训练，ChatGPT掌握海量知识" },
-      { icon: "🔄", text: "使用RLHF人类反馈强化学习，让回答更准确有用" }
+      { icon: "🎯", text: "先说明角色、任务、背景，再规定输出格式" },
+      { icon: "🧱", text: "复杂任务拆成提纲、初稿、校对、优化几个步骤" },
+      { icon: "🔁", text: "通过追问迭代，而不是期待一次生成最终答案" }
     ],
     image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1000&auto=format&fit=crop"
   },
   {
-    title: "ChatGPT官网Plus会员",
-    icon: "🚀",
+    title: "模型对比",
+    icon: "⚙️",
     desc: [
-      { icon: "⚡", text: "优先访问：ChatGPT官网高峰时段不排队" },
-      { icon: "🔍", text: "最新模型：第一时间在ChatGPT网页版体验GPT-5.4" },
-      { icon: "🔌", text: "插件生态：联网搜索、数据分析等1000+插件" }
+      { icon: "📌", text: "不同模型在写作、代码、长文和多模态任务上各有侧重" },
+      { icon: "📅", text: "模型名称、价格和能力会随官方更新变化" },
+      { icon: "🧪", text: "本站更关注可复用场景和实测流程，而不是夸大单一模型" }
     ],
     image: "https://images.unsplash.com/photo-1679403766682-3b31efa571a8?q=80&w=1000&auto=format&fit=crop"
   },
   {
-    title: "ChatGPT未来发展趋势",
-    icon: "🔮",
+    title: "第三方平台避坑",
+    icon: "🛡️",
     desc: [
-      { icon: "🧠", text: "多模态能力：ChatGPT网页版可理解文本、图像、音频、视频" },
-      { icon: "🌐", text: "实时联网：ChatGPT官网已支持实时获取最新信息" },
-      { icon: "🤝", text: "个性化交互：根据用户习惯自动调整回答风格" }
+      { icon: "📄", text: "使用前检查服务条款、隐私政策、价格规则和退款说明" },
+      { icon: "🚫", text: "警惕共享账号、代充值、永久免费不限量等高风险宣传" },
+      { icon: "🔐", text: "不要向不明网站提交官方账号密码或敏感数据" }
     ],
     image: "https://images.unsplash.com/photo-1620266757065-5814239881fd?q=80&w=1000&auto=format&fit=crop"
   },
   {
-    title: "ChatGPT使用注意事项",
+    title: "安全与隐私",
     icon: "⚠️",
     desc: [
-      { icon: "📅", text: "知识截止：ChatGPT模型训练数据有时间限制，需开启联网" },
-      { icon: "❓", text: "幻觉问题：AI可能生成看似合理但不准确的内容，需验证" },
-      { icon: "🔒", text: "隐私保护：避免在ChatGPT网页版输入敏感个人信息" }
+      { icon: "🔒", text: "避免输入身份证、银行卡、密码、私钥和公司机密" },
+      { icon: "❓", text: "AI 可能生成不准确内容，医疗、法律、金融等场景需专业核验" },
+      { icon: "🧹", text: "定期管理历史记录、授权应用和浏览器插件" }
     ],
     image: "https://images.unsplash.com/photo-1633265486064-086b219458ec?q=80&w=1000&auto=format&fit=crop"
   },
   {
-    title: "ChatGPT官网API开发",
+    title: "开发者资料",
     icon: "🔗",
     desc: [
-      { icon: "💻", text: "ChatGPT官网开放API接口，集成到自己的应用和产品" },
-      { icon: "💰", text: "按量计费：灵活的Token计费模式，中小企业友好" },
-      { icon: "🔒", text: "企业级安全：SOC 2认证，数据加密保护" }
+      { icon: "💻", text: "整理 API 入门、文本生成、图像、语音和嵌入等开发主题" },
+      { icon: "📘", text: "优先参考官方文档，再结合中文教程理解常见概念" },
+      { icon: "🧰", text: "开发环境中不要暴露 API Key、Token 和生产数据库信息" }
     ],
     image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1000&auto=format&fit=crop"
   }
@@ -108,43 +166,62 @@ const features = [
       <div class="hero-card">
         <div class="hero-content">
           <h1 class="main-title">
-            ChatGPT官网中文版
+            ChatGPT中文指南
             <div class="animated-text-wrapper">
               <div class="animated-text">
-                <span>ChatGPT网页版在线对话</span>
-                <span>AI 随心绘画</span>
-                <span>AI 高效写作</span>
-                <span>自动生成PPT</span>
-                <span>AI 帮你读文件</span>
-                <span>专业级翻译</span>
-                <span>400+ AI 助手</span>
-                <span>AI 学术插件</span>
-                <span>ChatGPT网页版在线对话</span>
+                <span>官网入口怎么辨别</span>
+                <span>网页版与 APP 怎么选</span>
+                <span>提示词怎么写更清楚</span>
+                <span>AI 写作如何复核</span>
+                <span>模型对比怎么看</span>
+                <span>镜像站如何避坑</span>
+                <span>隐私安全要注意什么</span>
+                <span>开发者如何入门</span>
+                <span>官网入口怎么辨别</span>
               </div>
             </div>
           </h1>
           <p class="sub-text">
-            ChatGPT官网中文版入口，国内免翻墙直接使用ChatGPT网页版。<br>
-            支持GPT-5.4最新模型，邮箱注册即可畅享全球顶级AI能力。
+            独立的 ChatGPT 中文教程与 AI 工具博客，整理官网入口辨别、网页版使用、提示词、模型对比和第三方平台避坑。<br>
+            本站不是 OpenAI 官方网站，内容仅供学习和信息参考。
           </p>
           
           <div class="actions">
-            <a href="https://www.snakegpt.vip/" class="btn primary">ChatGPT网页版入口 →</a>
-            <a href="https://gptcat.cc/" class="btn secondary">ChatGPT官网镜像 →</a>
+            <a href="/blog/" class="btn primary">按问题找教程 →</a>
+            <a href="/disclaimer.html" class="btn secondary">查看免责声明</a>
           </div>
+          <p class="disclaimer-note">
+            第三方入口、镜像站或聚合平台均需用户自行核验服务条款、价格规则与数据安全；请勿在不明网站输入密码、私钥、身份证、银行卡或公司机密。
+          </p>
         </div>
       </div>
 
+      <section class="article-section" aria-labelledby="latest-guides">
+        <div class="section-kicker">编辑选读</div>
+        <h2 id="latest-guides">从真实问题开始阅读</h2>
+        <div class="article-grid">
+          <a
+            v-for="item in articles"
+            :key="item.link"
+            class="article-card"
+            :href="item.link"
+          >
+            <span>{{ item.title }}</span>
+            <p>{{ item.desc }}</p>
+          </a>
+        </div>
+      </section>
+
       <div class="section-header">
         <h2 class="section-title">
-          <span class="gradient-text-blue">ChatGPT官网</span>
+          <span class="gradient-text-blue">入口辨别</span>
           <span class="separator">|</span>
-          <span class="gradient-text-purple">ChatGPT网页版</span>
+          <span class="gradient-text-purple">使用教程</span>
           <span class="separator">|</span>
-          <span class="gradient-text-pink">ChatGPT中文版</span>
+          <span class="gradient-text-pink">安全避坑</span>
         </h2>
         <p class="section-sub">
-          探索ChatGPT官网全部功能，了解ChatGPT网页版的技术原理与应用场景，全球最强 AI 如何为您服务
+          围绕中文用户最常见的 ChatGPT 使用问题，提供可核验、可执行、不过度承诺的内容整理。
         </p>
       </div>
 
@@ -281,7 +358,7 @@ const features = [
   line-height: 1.1;
   margin-bottom: 30px;
   color: #1e293b;
-  letter-spacing: -1px;
+  letter-spacing: 0;
 }
 :root.dark .main-title { color: #f1f5f9; }
 
@@ -299,11 +376,11 @@ const features = [
 .animated-text { animation: scrollText 18s infinite cubic-bezier(0.68, -0.55, 0.27, 1.55); }
 @keyframes scrollText { 0%, 10% { transform: translateY(0); } 11%, 21% { transform: translateY(-70px); } 22%, 32% { transform: translateY(-140px); } 33%, 43% { transform: translateY(-210px); } 44%, 54% { transform: translateY(-280px); } 55%, 65% { transform: translateY(-350px); } 66%, 76% { transform: translateY(-420px); } 77%, 87% { transform: translateY(-490px); } 88%, 98% { transform: translateY(-560px); } 100% { transform: translateY(0); } }
 
-.sub-text { font-size: 20px; color: #64748b; margin-bottom: 40px; line-height: 1.6; }
+.sub-text { font-size: 20px; color: #64748b; margin-bottom: 32px; line-height: 1.6; }
 :root.dark .sub-text { color: #94a3b8; }
 
 .actions { display: flex; gap: 20px; justify-content: center; }
-.btn { padding: 14px 36px; border-radius: 50px; font-weight: 600; text-decoration: none !important; transition: transform 0.2s, box-shadow 0.2s; font-size: 16px; }
+.btn { padding: 14px 28px; border-radius: 10px; font-weight: 600; text-decoration: none !important; transition: transform 0.2s, box-shadow 0.2s; font-size: 16px; }
 /* 左边青色按钮 */
 .btn.primary { 
   background: linear-gradient(135deg, #10b981, #059669); 
@@ -319,6 +396,73 @@ const features = [
 :root.dark .btn.secondary { background: #334155; color: white; border-color: #475569; }
 
 .btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px -5px rgba(0,0,0,0.1); }
+
+.disclaimer-note {
+  max-width: 760px;
+  margin: 22px auto 0;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.04);
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.7;
+}
+:root.dark .disclaimer-note { background: rgba(255,255,255,0.06); color: #cbd5e1; }
+
+.article-section {
+  margin: 0 0 72px;
+}
+.section-kicker {
+  color: #059669;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.article-section h2 {
+  color: #1e293b;
+  font-size: 32px;
+  margin: 0 0 26px;
+  text-align: center;
+  border: none;
+}
+:root.dark .article-section h2 { color: #f1f5f9; }
+.article-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+}
+.article-card {
+  display: block;
+  min-height: 160px;
+  padding: 22px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.78);
+  text-decoration: none !important;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.article-card span {
+  display: block;
+  color: #0f172a;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.article-card p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 12px 0 0;
+}
+.article-card:hover {
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 18px 35px -22px rgba(15, 23, 42, 0.45);
+  transform: translateY(-3px);
+}
+:root.dark .article-card { background: rgba(30, 41, 59, 0.68); border-color: rgba(255,255,255,0.08); }
+:root.dark .article-card span { color: #f8fafc; }
+:root.dark .article-card p { color: #cbd5e1; }
 
 
 /* --- 3. 中间标题栏 --- */
@@ -406,13 +550,18 @@ const features = [
 /* --- 移动端适配 --- */
 @media (max-width: 768px) {
   .hero-card { padding: 40px 24px; border-radius: 24px; }
-  .main-title, .animated-text span { font-size: 32px; height: 40px; line-height: 40px; }
-  .animated-text-wrapper { height: 40px; }
-  /* 移动端动画高度修正 */
-  @keyframes scrollText { 0%, 10% { transform: translateY(0); } 11%, 21% { transform: translateY(-40px); } /* ...中间省略... */ 100% { transform: translateY(0); } }
+  .main-title { font-size: 32px; line-height: 1.18; margin-bottom: 22px; }
+  .animated-text { animation: none; transform: none !important; }
+  .animated-text-wrapper { height: auto; margin-top: 14px; overflow: visible; }
+  .animated-text span { display: none; font-size: 26px; height: auto; line-height: 1.25; }
+  .animated-text span:first-child { display: block; }
+  .sub-text { font-size: 17px; line-height: 1.75; }
   
   .feature-card, .feature-card.reverse { flex-direction: column; gap: 24px; padding: 24px; }
   .title-icon { width: 48px; height: 48px; font-size: 24px; }
   .image-content { width: 100%; }
+  .actions { flex-direction: column; align-items: stretch; }
+  .article-grid { grid-template-columns: 1fr; }
+  .article-section h2 { font-size: 26px; }
 }
 </style>

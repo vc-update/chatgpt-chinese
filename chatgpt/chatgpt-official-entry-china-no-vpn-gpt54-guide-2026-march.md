@@ -138,7 +138,7 @@ GPT-5.4支持文本、图片、语音、视频四种模态的输入和输出：
 - 语音对话像打电话一样自然
 - 上传视频让它总结要点（这个能力目前只有GPT-5.4有）
 
-> 📖 想深入了解GPT-5.4 Thinking模式？参考 [GPT-5.4 Thinking使用指南](/chatgpt/chatgpt-chinese-gpt5.4-thinking-guide-2026.html)。
+> 📖 想深入了解 GPT-5.4 的使用方法？参考 [GPT-5.4 国内使用教程](/blog/chatgpt-cn/gpt-5-4-china-guide-2026.html)。
 
 ---
 
@@ -332,7 +332,7 @@ A：以下站点也值得关注：
 
 不需要VPN，不需要境外手机号，不需要境外信用卡。
 
-如果你是第一次用ChatGPT，从 [新手入门指南](/chatgpt/chatgpt-guide-for-beginners.html) 开始；如果你已经有经验，直接看 [GPT-5.4 Thinking使用攻略](/chatgpt/chatgpt-chinese-gpt5.4-thinking-guide-2026.html) 解锁最新功能。
+如果你是第一次用 ChatGPT，从 [新手入门指南](/chatgpt/chatgpt-guide-for-beginners.html) 开始；如果你已经有经验，可以继续看 [GPT-5.4 国内使用教程](/blog/chatgpt-cn/gpt-5-4-china-guide-2026.html)。
 
 ---
 
